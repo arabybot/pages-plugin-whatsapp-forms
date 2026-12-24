@@ -1,0 +1,28 @@
+{
+  "name": "@arabybot/pages-plugin-whatsapp-forms",
+  "version": "1.0.0",
+  "description": "A Cloudflare Pages Plugin that sends the answers of a static form to WhatsApp",
+  "homepage": "https://arabybot.com/integrations/cloudflare-pages",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arabybot/pages-plugin-whatsapp-forms.git"
+  },
+  "bugs": "https://github.com/arabybot/pages-plugin-whatsapp-forms/issues",
+  "author": "ArabyBot <support@arabybot.com>",
+  "license": "MIT",
+  "keywords": ["cloudflare", "cloudflare-pages", "pages-plugin", "whatsapp", "contact-form", "static-forms", "arabybot"],
+  "main": "dist/index.js",
+  "types": "index.d.ts",
+  "files": ["dist", "index.d.ts", "tsconfig.json"],
+  "scripts": {
+    "build": "wrangler pages functions build --plugin --outdir=dist",
+    "prepare": "npm run build",
+    "types": "tsc --noEmit",
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "typescript": "^5.0.0",
+    "wrangler": "^4.0.0"
+  }
+}
