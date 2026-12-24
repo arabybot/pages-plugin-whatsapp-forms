@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm pack
+      - name: Publish the release
+        run: gh release create "$GITHUB_REF_NAME" ./*.tgz --title "WhatsApp forms for Cloudflare Pages $GITHUB_REF_NAME" --notes "$NOTES"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: |
+            First release: add one attribute to a static form, and each submission arrives as a WhatsApp message.
+
+            Setup: https://arabybot.com/integrations/cloudflare-pages
