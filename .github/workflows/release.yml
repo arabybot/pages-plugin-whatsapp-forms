@@ -15,6 +15,7 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - run: npm install
       - run: npm pack
       - name: Publish the release
         run: gh release create "$GITHUB_REF_NAME" ./*.tgz --title "WhatsApp forms for Cloudflare Pages $GITHUB_REF_NAME" --notes "$NOTES"
