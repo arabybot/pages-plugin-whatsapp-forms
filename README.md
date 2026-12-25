@@ -19,7 +19,7 @@ What arrives:
 ## Install
 
 ```sh
-npm install https://github.com/arabybot/pages-plugin-whatsapp-forms/releases/download/1.0.0/arabybot-pages-plugin-whatsapp-forms-1.0.0.tgz
+npm install @arabybot/pages-plugin-whatsapp-forms
 ```
 
 ## Set it up
